@@ -10,12 +10,17 @@
 
 int main() 
 {
-    int a[] = {5000, 1000, 500, 100, 50, 10, 5, 2, 1};
-    //int x = 123;
+    int coins[] = {5000, 1000, 500, 100, 50, 10, 5, 2, 1};
+    int x;
+    int counter = 0;
 
-    for(int i = 0; i < 9; i++)
-        printf("%d ", a[i]);
-    printf("\n");
+    scanf("%d", &x);
+    
+    for (int i = 0; i < 9; i++) {
+            counter = x / coins[i];
+        printf("%d %d\n", coins[i], counter);
+        x %= coins[i];
+    }
 
     return 0;
 }
