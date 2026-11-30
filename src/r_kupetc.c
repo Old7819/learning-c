@@ -28,25 +28,42 @@
 которое осталось у каждого работника.*/
 #include <stdio.h>
 #include <assert.h> // нужно для проверок
+ 
+// возвращает количество лишних монет
+int delim(int a[], int i, int j)
+{
+    int sum1 = a[i]+a[j];
+    a[i] = sum1/2;
+    a[j] = sum1/2;
 
-// прототип проверяемой функции деления конфет a[] детьми i и j, 
-// возвращает количество лишних конфет
-int delim(int[], int i, int j);
+    return sum1%2;
+}
+
+// функция сравнения
+int all_equal(int a[], int n);
+
+// функция печати данных
+void all_print(int a[], int n, int sum)
+{
+    for(int i=0; i<n; i++) {
+        printf("i=%d, money=%d\n", i, a[i]);
+    }
+        printf("sum=%d\n", sum);
+} 
 
 // тестируем функцию delim
 void test_delim()
 {
-    // массив конфет сразу для всех тестовых случаев случаев
+    // массив монет сразу для всех тестовых случаев случаев
     int a[] = {7, 3, 4, 9};
-    // сюда записываем лишнюю конфету
+    // сюда записываем лишнюю монету
     int rest = 0;
-    // первый тест: делим 7 и 3 конфет детей 0 и 1, получаем по 5 конфет, лишних нет.
+    
     rest += delim(a, 0, 1);
     assert(a[0] == a[1]);
     assert(a[0] == 5);
     assert(rest == 0);
 
-    // второй тест: делим 4 и 9 конфет детей 2 и 3, получаем по 6 конфет и 1 лишняя
     rest += delim(a, 2, 3);
     assert(a[2] == a[3]);
     assert(a[2] == 6);
@@ -55,7 +72,22 @@ void test_delim()
 
 int main()
 {
+    int n;  //количество работников
+    int sum = 0;    // остаток для купца
+    //массив для хранения количества монет каждого работника
+    int a[] = {7, 3, 4, 9, 5};
+    n = sizeof(a)/sizeof(a[0]);
+
     test_delim();
+    all_print(a, n, sum);
+
+    for(int i=0; i < n-1; i++) {
+        sum += delim(a, i, i+1);
+        all_print(a, n, sum);
+    }
+    sum += delim(a, 0, n-1);
+
+    all_print(a, n, sum);
 
     return 0;
 }
